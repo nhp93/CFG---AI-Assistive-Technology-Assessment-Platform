@@ -9,6 +9,7 @@ import Assessment, { Results } from './pages/Assessment.jsx'
 import AssessmentScreen from './pages/AssessmentScreen.tsx'
 import SkillsResults from './pages/SkillsResults.tsx'
 import Contact from './pages/Contact.jsx'
+import About from './pages/About.jsx'
 import ParticipantSignIn from './pages/ParticipantSignIn.jsx'
 import StaffDashboard, { StaffLogin } from './pages/Staff.jsx'
 import { getCurrentSession, patchCurrentVision, useSessionDatabaseStatus } from './sessions/store'
@@ -24,6 +25,7 @@ const ROUTES = {
   '/participant-sign-in': ParticipantSignIn,
   '/telemetry-assessment': AssessmentScreen,
   '/skills-results': SkillsResults,
+  '/about': About,
   '/contact': Contact,
   '/staff-login': StaffLogin,
   '/staff': StaffDashboard,
@@ -40,6 +42,7 @@ export default function App() {
   const [largeText, setLargeText] = useState(() => load('largeText', false))
   const [colorTheme, setColorTheme] = useState(() => load('colorTheme', 'dark')) // 'dark' | 'light'
   const [contrastMenuOpen, setContrastMenuOpen] = useState(false)
+  const [popoverAlignLeft, setPopoverAlignLeft] = useState(false)
   const contrastMenuRef = useRef(null)
 
   const Page = ROUTES[path] || (path.startsWith('/staff/') ? StaffDashboard : Home)
@@ -52,6 +55,21 @@ export default function App() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  // Keep contrast popover inside the viewport when header wraps or Large Text is enabled
+  useEffect(() => {
+    if (!contrastMenuOpen || !contrastMenuRef.current) return
+    const updateAlignment = () => {
+      const rect = contrastMenuRef.current?.getBoundingClientRect()
+      if (!rect) return
+      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      const popoverWidth = Math.min(20 * rootFontSize, window.innerWidth - 2 * rootFontSize)
+      setPopoverAlignLeft(rect.right < popoverWidth + rootFontSize)
+    }
+    updateAlignment()
+    window.addEventListener('resize', updateAlignment)
+    return () => window.removeEventListener('resize', updateAlignment)
+  }, [contrastMenuOpen, largeText])
 
   // Close contrast dropdown on outside click or Escape
   useEffect(() => {
@@ -178,7 +196,7 @@ export default function App() {
             {contrastMenuOpen && (
               <div
                 id="contrast-popover"
-                className="contrast-popover-menu"
+                className={`contrast-popover-menu${popoverAlignLeft ? ' contrast-popover-menu--left' : ''}`}
                 role="region"
                 aria-label="Text Size and Contrast Options"
               >
@@ -193,7 +211,7 @@ export default function App() {
                     onChange={toggleLargeText}
                   />
                   <span className="checkbox-text">
-                    <strong>Large Text (150%)</strong>
+                    <strong>Large Text (125%)</strong>
                     <small>Proportionally scales text, cards, and buttons</small>
                   </span>
                 </label>
@@ -274,7 +292,7 @@ export default function App() {
             <span>Braille Institute High-Visibility Style &bull; WCAG 2.1 AAA</span>
           </div>
           <div className="footer-badge">
-            <span>Text: {largeText ? '150% (Large)' : '112.5% (Default)'} &bull; {colorTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+            <span>Text: {largeText ? '125% (Large)' : '100% (Default)'} &bull; {colorTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
           </div>
           <div className="footer-links">
             <a href="#/contact" className="footer-link">Contact Lions Services</a>

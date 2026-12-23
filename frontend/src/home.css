@@ -135,14 +135,14 @@ html[data-assessment-cursor="high"] textarea {
 }
 
 html.home {
-  font-size: var(--app-base-font-size, 112.5%);
+  font-size: var(--app-base-font-size, 87.5%);
   min-height: 100vh;
   overflow-x: hidden; /* Prevent horizontal overflow */
 }
 
 html.home.large-text,
 html.large-text {
-  font-size: var(--app-large-font-size, 150%) !important;
+  font-size: var(--app-large-font-size, 110%) !important;
 }
 
 html.home body {
@@ -343,7 +343,7 @@ html.home #root {
   background-color: var(--bg-surface);
   border: 0.15rem solid var(--border-color);
   border-radius: 0.5rem;
-  padding: 2.2rem 2.4rem;
+  padding: 1.75rem 2rem;
   box-shadow: -0.35rem 0.35rem 0px var(--shadow-color);
   position: relative;
   display: flex;
@@ -442,7 +442,65 @@ html[data-theme="dark"] .participant-field input {
 .action-group {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   margin-top: 0.8rem;
+}
+
+.home-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .home-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-secondary-action {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  border: 0.15rem solid var(--border-color);
+  padding: 0.85rem 1.1rem;
+  min-height: 3.6rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  box-shadow: -0.35rem 0.35rem 0px var(--shadow-color);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-secondary-action:hover {
+  transform: translate(-0.1rem, 0.1rem);
+  box-shadow: -0.2rem 0.2rem 0px var(--shadow-color);
+}
+
+.btn-secondary-action:focus-visible {
+  outline: 0.2rem solid var(--focus-color) !important;
+  outline-offset: 0.15rem !important;
+}
+
+.btn-secondary-action .btn-title {
+  font-size: 1.15rem;
+  color: var(--btn-secondary-fg) !important;
+}
+
+.btn-secondary-action .btn-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted) !important;
+}
+
+.btn-arrow-disc.secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 0.12rem solid var(--border-color);
+  width: 2.4rem;
+  height: 2.4rem;
 }
 
 /* Primary Action: Appealing Modern CTA */
@@ -450,8 +508,8 @@ html[data-theme="dark"] .participant-field input {
   background-color: var(--btn-accent-bg) !important;
   color: var(--btn-accent-fg) !important;
   border: 0.15rem solid var(--border-color) !important;
-  padding: 1.15rem 1.75rem;
-  min-height: 4.5rem;
+  padding: 0.95rem 1.4rem;
+  min-height: 3.9rem;
   border-radius: 0.5rem;
   display: flex;
   align-items: center;
